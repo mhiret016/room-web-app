@@ -1,5 +1,6 @@
 package com.linkedin.roomwebapp.web.api;
 
+import com.linkedin.roomwebapp.service.AsyncService;
 import com.linkedin.roomwebapp.service.RoomService;
 import com.linkedin.roomwebapp.web.model.Room;
 import org.springframework.http.HttpStatus;
@@ -13,9 +14,11 @@ import java.util.UUID;
 public class RoomApiController {
 
     private final RoomService roomService;
+    private final AsyncService asyncService;
 
-    public RoomApiController(RoomService roomService) {
+    public RoomApiController(RoomService roomService, AsyncService asyncService) {
         this.roomService = roomService;
+        this.asyncService = asyncService;
     }
 
     @GetMapping
@@ -39,5 +42,11 @@ public class RoomApiController {
     @DeleteMapping("/{id}")
     public void deleteRoom(@PathVariable(name="id") UUID id){
         this.roomService.deleteRoom(id);
+    }
+
+    @PostMapping("/{id}/clean")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public void requestRoomCleaning(@PathVariable(name="id") UUID id){
+        this.asyncService.publishRoomCleaningMessage(id);
     }
 }

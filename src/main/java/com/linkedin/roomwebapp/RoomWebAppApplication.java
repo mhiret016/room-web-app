@@ -22,5 +22,6 @@ public class RoomWebAppApplication {
 			System.out.println("\n\n**** STAFF ****");
 			staffRepository.findAll().forEach(System.out::println);
 		};
-	}
+	} //this helps us to see the data in the database when the application starts without
+	// needing to create separate endpoints or UI components.
 }

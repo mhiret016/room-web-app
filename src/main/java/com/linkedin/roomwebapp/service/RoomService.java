@@ -51,6 +51,12 @@ public class RoomService {
         this.roomRepository.deleteById(id); // deleting the room entity by its ID
     }
 
+    public void cleanUpRoom(UUID id){
+        // This method would contain the logic to mark a room as cleaned
+        // For now, we'll just log that the room has been cleaned
+        // You can add actual cleanup logic here as needed
+    }
+
     private Room getRoomFromEntity(RoomEntity entity){
         return new Room(entity.getRoomId(), entity.getName(), entity.getNumber(), entity.getBedInfo());
     }
